@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> - Iniciar Sesión</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}"> 
+</head>
+<body class="auth-body">
+    <div class="auth-container">
+        <h1>SNEAKER POINT</h1>
+        <h2>Iniciar Sesión</h2>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+            <div class="flash-message flash-{{ category }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <form action="{{ url_for('login') }}" method="POST" class="standard-form">
+            <div class="form-group">
+                <label for="correo">Correo Electrónico:</label>
+                <input type="email" id="correo" name="correo" required>
+            </div>
+            <div class="form-group password-wrapper">
+                <label for="contraseña">Contraseña:</label>
+                <input type="password" id="contraseña" name="contraseña" required>
+                <button type="button" class="password-toggle" id="togglePassword" aria-label="Mostrar contraseña">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M12 5C7.03 5 2.73 8.11 1 12c1.73 3.89 6.03 7 11 7s9.27-3.11 11-7c-1.73-3.89-6.03-7-11-7zm0 12c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8.5c-1.93 0-3.5 1.57-3.5 3.5S10.07 15.5 12 15.5 15.5 13.93 15.5 12 13.93 8.5 12 8.5z"/>
+                    </svg>
+                    <span class="sr-only">Mostrar</span>
+                </button>
+            </div>
+            <button type="submit" class="btn-primary btn-full-width">Entrar</button>
+        </form>
+        
+        <p class="switch-link">
+            ¿No tienes cuenta? <a href="{{ url_for('registro') }}">Regístrate aquí</a>
+        </p>
+    </div>
+
+    <style>
+        .password-wrapper {
+            position: relative;
+        }
+        .password-wrapper input {
+            padding-right: 50px;
+        }
+        .password-toggle {
+            position: absolute;
+            top: 50%;
+            right: 12px;
+            transform: translateY(-50%);
+            width: 36px;
+            height: 36px;
+            border: none;
+            border-radius: 999px;
+            background: rgba(93, 63, 159, 0.08);
+            color: #5d3f9f;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+            padding: 0;
+        }
+        .password-toggle:hover,
+        .password-toggle:focus {
+            background: rgba(93, 63, 159, 0.16);
+            color: #341f73;
+            outline: none;
+        }
+        .password-toggle svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+            transition: transform 0.2s ease;
+        }
+        .password-toggle.active svg {
+            transform: scale(1.05);
+        }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+
+    <script>
+        const toggleButton = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('contraseña');
+
+        if (toggleButton && passwordInput) {
+            toggleButton.addEventListener('click', function () {
+                const isPassword = passwordInput.type === 'password';
+                passwordInput.type = isPassword ? 'text' : 'password';
+                toggleButton.setAttribute('aria-label', isPassword ? 'Ocultar contraseña' : 'Mostrar contraseña');
+                toggleButton.classList.toggle('active', isPassword);
+                toggleButton.querySelector('.sr-only').textContent = isPassword ? 'Ocultar' : 'Mostrar';
+            });
+        }
+    </script>
+</body>
+</html>
